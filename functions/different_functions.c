@@ -16,6 +16,7 @@
  * =====================================================================================
  */
 #include "different_functions.h"
+#include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -268,6 +269,51 @@ void different_assignment(void)
     printf("nr = %d \n",  nr);
     nr =  i = 9, i++, 6 - i;
     printf("nr = %d \n",  nr);
+}
+
+#define SOME_VALUE_MACRO (256)
+#define MAX_VALUE  (1000)
+void calculate_delta(uint32_t current, uint32_t received_value)
+{
+    /* 
+     * problem with casting with overflow 
+     */
+    uint16_t delta1 = current - received_value;
+    printf("Delta %ld \n", delta1);
+
+    if (delta1 < MAX_VALUE) 
+    {
+        printf("delta %ld lower than max \n",delta1);
+    }
+    else 
+    {
+        printf("delta %ld higher than max \n",delta1);
+    }
+}
+
+void comparing_different_signess(void)
+{
+
+    uint16_t other_value = 2; 
+    uint32_t x1 = 5000; 
+    uint32_t current_x = 2000;
+
+    /* problem with casting unsigned to signed and 
+     * overflow 
+     */
+    if (other_value - 4 < SOME_VALUE_MACRO) { 
+        printf(" value %d is lower than %d \n", other_value, SOME_VALUE_MACRO);
+    }
+    else 
+    {
+        printf(" value %d is  greater than %d \n", other_value, SOME_VALUE_MACRO);
+    }
+
+    
+    calculate_delta(x1, current_x);
+    calculate_delta(current_x, x1);
+
+
 }
 
 void swap(void** a , void ** b)

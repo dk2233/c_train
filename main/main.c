@@ -152,6 +152,7 @@ int main(int argc,char *argv[])
         case 'T':
             show_all_defined_types(type_tosize);
             different_assignment();
+            comparing_different_signess();
             break;
         case 'p':
         case 'P':
