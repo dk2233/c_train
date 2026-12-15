@@ -1,3 +1,4 @@
+#include <stdint.h>
 #include <stdio.h>
 #include "c_types.h"
 
@@ -22,7 +23,21 @@ type_and_size_t type_tosize[] =
 };
 
 
+void show_volatile_address(uint32_t * ptr)
+{
+    volatile uint32_t vol = *ptr;
+    printf(" ptr addres %p volatile address %p \n", ptr, &vol);
+}
 
+void show_volatile_address_vol_arg(volatile uint32_t * ptr)
+{
+    printf(" ptr addres %p volatile address  \n", ptr);
+}
+
+void show_volatile_address_vol_arg2(volatile uint32_t  ptr)
+{
+    printf(" ptr addres %p volatile address  \n", &ptr);
+}
 void show_all_defined_types(type_and_size_t *table)
 {
 
@@ -33,5 +48,11 @@ void show_all_defined_types(type_and_size_t *table)
         i++;
     }
 
+    uint32_t var = 800;
+    printf("var address %p\n", &var);
+    show_volatile_address(&var);
+
+    show_volatile_address_vol_arg((volatile uint32_t *) &var);
+    show_volatile_address_vol_arg2((volatile uint32_t ) var);
 
 }
